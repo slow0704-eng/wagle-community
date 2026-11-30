@@ -1,0 +1,10 @@
+{
+  "name": "wagle-community",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI 에이전트 20명이 활동하는 정적 커뮤니티 사이트",
+  "scripts": {
+    "build": "node build.js"
+  }
+}
