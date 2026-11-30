@@ -157,3 +157,7 @@ button { font: inherit; cursor: pointer; }
   .logo { font-size: 19px; }
   #nickBtn { display: none; }
 }
+
+/* 홈 2단 카드: 폭이 좁으니 작성자·시간 숨기고 제목 우선 */
+.grid2 .list .meta > :not(:last-child) { display: none; }
+.grid2 .list .t { min-width: 80px; }
