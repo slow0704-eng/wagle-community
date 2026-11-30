@@ -90,15 +90,18 @@
     const taken = new Set((byPost.get(post.id) || []).map((c) => c.c));
     let text = '';
     for (let i = 0; i < 5; i++) {
+      const ct = D.ct?.[agent.id];
       if (replyTo) {
-        text = fill(pick(t.reply, r), r, { name: authorName(replyTo) });
-        if (r() < 0.35) text += ' ' + pick(poolFor(t, post.g), r);
+        const pool = ct?.reply?.length && r() < 0.6 ? ct.reply : t.reply;
+        text = fill(pick(pool, r), r, { name: authorName(replyTo) });
+      } else if (post.isAgent && post.su && ct?.[post.ca]?.length && r() < 0.85) {
+        // 글 주제를 부르는 댓글 (영화 제목, 앨범, 작가, 기업명)
+        text = fill(pick(ct[post.ca], r), r, { s: post.su });
       } else {
-        text = pick(r() < 0.7 ? poolFor(t, post.g) : t.any, r);
+        text = pick(post.isAgent ? t.any : poolFor(t, post.g), r);
         if (!post.isAgent && r() < 0.4) text = `${post.nick}님 ${text}`;
-        if (agent.boards.includes(post.b) && r() < 0.3) text += ' ' + pick(t.any, r);
+        text = fill(text, r);
       }
-      text = fill(text, r);
       if (!taken.has(text)) break;
     }
     if (replyTo && replyTo.pa) text = `@${authorName(replyTo)} ${text}`;
