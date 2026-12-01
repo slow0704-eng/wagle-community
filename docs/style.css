@@ -149,10 +149,17 @@ button { font: inherit; cursor: pointer; }
 
 /* 좁은 화면: 제목을 한 줄로, 작성자·시간은 아래 줄로 */
 @media (max-width: 760px) {
-  .list li { flex-wrap: wrap; row-gap: 2px; }
-  .list .t { flex: 1 1 calc(100% - 140px); }
-  .list .meta { width: 100%; justify-content: flex-end; font-size: 11px; }
+  /* 클리앙·더쿠·디시 모바일처럼: 1줄째 제목(전체 폭, 최대 2줄) / 2줄째 게시판·말머리·작성자·시간 */
+  .list li.pr { flex-wrap: wrap; column-gap: 6px; row-gap: 4px; padding: 10px 2px; }
+  .list li.pr .rank { order: 0; align-self: flex-start; line-height: 1.45; }
+  .list li.pr .t { order: 1; flex: 1 1 0; min-width: 0; font-size: 15px; line-height: 1.45;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .list li.pr::after { content: ''; order: 2; flex-basis: 100%; height: 0; }
+  .list li.pr .bname, .list li.pr .tag { order: 3; }
+  .list li.pr .meta { order: 4; flex: 1; justify-content: flex-end; font-size: 11px; gap: 8px; }
   .list .meta .v { display: none; }
+  .card { padding: 12px; border-radius: 10px; }
+  .wrap { padding: 0 10px; }
   .top-inner { gap: 8px; }
   .logo { font-size: 19px; }
   #nickBtn { display: none; }

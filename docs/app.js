@@ -222,7 +222,7 @@
   function postRow(p, { rank, showBoard = true } = {}) {
     const up = postUp(p), cc = byPost.get(p.id)?.length || 0;
     const title = isBlind(up, postDown(p)) ? '<span class="blind">비추천이 많아 블라인드된 글입니다</span>' : esc(p.ti);
-    return `<li>
+    return `<li class="pr">
       ${rank ? `<span class="rank">${rank}</span>` : ''}
       ${showBoard ? `<span class="bname">${esc(boardOf(p.b).name)}</span>` : ''}
       <span class="tag">${esc(p.g)}</span>
